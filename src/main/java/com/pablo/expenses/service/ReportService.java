@@ -17,14 +17,14 @@ public class ReportService {
         this.expenseRepo = expenseRepo;
     }
 
-    //Not tested
+    //tested
     public double totalSpent(){
         return expenseRepo.findAllExpenses().stream()
                 .mapToDouble((expense)->expense.amount())
                 .sum();
     }
 
-    //Not tested
+    //tested
     public Map<Category,Double> totalByCategory(){
         return expenseRepo.findAllExpenses().stream()
                 .collect(Collectors.groupingBy(
