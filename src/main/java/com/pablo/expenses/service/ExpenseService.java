@@ -16,6 +16,7 @@ public class ExpenseService {
         this.expenseRepo = expenseRepo;
     }
 
+    //Tested
     public boolean registerExpense(double amount, Category category, String description, LocalDateTime date) {
         if(amount<=0){
             throw new InvalidExpenseException("Amount must be greater than 0.");
@@ -35,13 +36,34 @@ public class ExpenseService {
         return expenseRepo.saveExpense(new Expense(amount,category,description,date));
     }
 
+    //Not Tested
     public List<Expense> listExpenses(){
       return expenseRepo.findAllExpenses();
     };
 
+    //Not Tested
     public boolean deleteExpense(LocalDateTime date) {
         if(date==null){throw new  InvalidExpenseException("Date cannot be null.");}
         return expenseRepo.deleteExpenseByDate(date);
     }
+
+    //Not Tested
+    public List<Expense> listByCategory(Category category){
+        return expenseRepo.findAllExpenses()
+                .stream()
+                .filter(expense -> expense.category().equals(category))
+                .toList();
+    }
+
+    //Not Tested
+    public List<Expense> listByHour(LocalDateTime date){
+        return expenseRepo.findAllExpenses()
+                .stream()
+                .filter(expense -> expense.date().getHour() == date.getHour())
+                .toList();
+    }
+
+
+
 
 }
