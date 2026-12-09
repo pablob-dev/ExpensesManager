@@ -1,15 +1,25 @@
 package com.pablo.expenses.model;
 
-
-import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Objects;
 
-public record Expense(BigDecimal amount) {
-
-    public Expense {
-        Objects.requireNonNull(amount,"amount cannot be null");
-        if(amount.compareTo(BigDecimal.ZERO)<=0){
-            throw new IllegalArgumentException("Expense must be greater than zero");
+public record Expense(double amount, Category category, String description, LocalDateTime date) {
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if(o instanceof Expense other) {
+            return Objects.equals(this.date,other.date);
         }
+        return false;
     }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(date);
+    }
+
 }
+
+
+//Distinguish by exact hout exactly as LocalDateTime.of(2026,12,8,14,30,0);

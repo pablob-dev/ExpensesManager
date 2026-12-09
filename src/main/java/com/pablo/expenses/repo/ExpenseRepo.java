@@ -2,11 +2,13 @@ package com.pablo.expenses.repo;
 
 import com.pablo.expenses.model.Expense;
 
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 public interface ExpenseRepo {
-    void saveExpense(Expense expense);
-    Expense findExpenseById(int id);
+    boolean saveExpense(Expense expense);
+    Optional<Expense> findExpenseByDate(LocalDateTime date);
     List<Expense> findAllExpenses();
-    void deleteExpenseById(int id);
+    boolean deleteExpenseByDate(LocalDateTime date);
 }
