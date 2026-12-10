@@ -17,8 +17,8 @@ public class ExpenseService {
     }
 
     //Tested
-    public boolean registerExpense(double amount, Category category, String description, LocalDateTime date) {
-        if(amount<=0){
+    public boolean registerExpense(double amount, String category, String description, LocalDateTime date) {
+        if(amount<=0 || Double.isInfinite(amount) || Double.isNaN(amount)){
             throw new InvalidExpenseException("Amount must be greater than 0.");
         }
         if(category==null){
@@ -33,7 +33,7 @@ public class ExpenseService {
         if(date.isAfter(LocalDateTime.now())){
             throw new InvalidExpenseException("Date must be after now.");
         }
-        return expenseRepo.saveExpense(new Expense(amount,category,description,date));
+        return expenseRepo.saveExpense(new Expense(amount,Category.valueOf(category),description,date));
     }
 
     //Not Tested

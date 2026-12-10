@@ -15,4 +15,11 @@ public enum Category{
         throw new IllegalArgumentException("Invalid category" + category);
     }
 
+    public static Category getCategoryByNumber(int option) {
+        if (option < 0 || option >= values().length)
+            throw new IllegalArgumentException("Invalid category");
+
+        return values()[option];
+    }
+
 }
