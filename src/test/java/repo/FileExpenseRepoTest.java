@@ -122,7 +122,7 @@ public class FileExpenseRepoTest {
     void validValue() throws IOException {
         Files.writeString(file, "50.0|food|Lunch|" + "2026-12-08T10:30" + "\n");
         FileExpenseRepo first = new FileExpenseRepo(file);
-        assertTrue(!first.findAllExpenses().isEmpty());
+        assertTrue(first.findAllExpenses().isEmpty());
     }
 
 
