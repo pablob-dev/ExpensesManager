@@ -1,7 +1,7 @@
 
 ## Expense Manager 
 
-![CI](https://github.com/pablob-dev/gestor-gastos/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/pablob-dev/ExpensesManager/actions/workflows/ci.yml/badge.svg)
 
 Command-line app in Java to register and count personal expenses.
 The idea is simple but uses a professional-type architecture, automated 
