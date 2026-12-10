@@ -85,7 +85,7 @@ public class ConsoleMenu {
     private void listExpenses() {
         out.println("1) All   2) By category Food " +
                 "3) By Entertainment " +
-                "4) By Education" +
+                "4) By Education " +
                 "5) Travel");
         String choice = prompt("Filter: ").trim();
 
@@ -106,8 +106,8 @@ public class ConsoleMenu {
 
     private void deleteExpense() {
         LocalDateTime date = readDate();
-        expenseService.deleteExpense(date);
-        out.println("Deleted expense #" + date);
+        boolean saved = expenseService.deleteExpense(date);
+        out.println("Deleted expense " + saved);
     }
 
     private void showReport() {
@@ -127,10 +127,10 @@ public class ConsoleMenu {
             out.println("No expenses found.");
             return;
         }
-        out.println(String.format("%4s  %8s %s %10",
+        out.println(String.format("%4s  %8s %s %10s",
                 "AMOUNT", "CATEGORY", "DESCRIPTION","DATE"));
         for (Expense e : expenses) {
-            out.println(String.format(Locale.US, "%4s  %8s %s %10",
+            out.println(String.format(Locale.US, "%4s  %8s %s %10s",
                     e.amount(), e.category(),e.description(),e.date()));
         }
     }

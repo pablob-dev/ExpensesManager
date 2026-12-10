@@ -36,7 +36,7 @@ public class ExpenseServiceTest {
         Expense saved = new Expense(50, Category.ENTERTAINMENT,"For Cinema",date);
         when(expenseRepo.saveExpense(any(Expense.class))).thenReturn(true);
 
-        assertEquals(true,expenseService.registerExpense(50.0, Category.ENTERTAINMENT,"For Cinema",date));
+        assertEquals(true,expenseService.registerExpense(50.0, Category.ENTERTAINMENT.toString(),"For Cinema",date));
 
         verify(expenseRepo).saveExpense(any(Expense.class));
 
@@ -46,7 +46,7 @@ public class ExpenseServiceTest {
     @ValueSource(doubles = {0,-1,-50.5})
     void registerExpenseValuesAmountTest(double amount){
         assertThrows(InvalidExpenseException.class,() ->
-                expenseService.registerExpense(amount,Category.ENTERTAINMENT,"For Cinema",date)
+                expenseService.registerExpense(amount,Category.ENTERTAINMENT.toString(),"For Cinema",date)
                 );
         //Expecting is never called
         verify(expenseRepo,never()).saveExpense(any());
@@ -65,7 +65,7 @@ public class ExpenseServiceTest {
     @ValueSource(strings = {" ", "   "})
     void registerExpenseValuesDescriptionTest(String description) {
         assertThrows(InvalidExpenseException.class,
-                () -> expenseService.registerExpense(50.0, Category.ENTERTAINMENT, description, date));
+                () -> expenseService.registerExpense(50.0, Category.ENTERTAINMENT.toString(), description, date));
 
         verify(expenseRepo, never()).saveExpense(any());
     }
@@ -73,7 +73,7 @@ public class ExpenseServiceTest {
     @Test
     void registerExpenseDateTest(){
         assertThrows(InvalidExpenseException.class,
-                () -> expenseService.registerExpense(50.0, Category.ENTERTAINMENT, "d", null));
+                () -> expenseService.registerExpense(50.0, Category.ENTERTAINMENT.toString(), "d", null));
 
         verify(expenseRepo, never()).saveExpense(any());
     }
@@ -82,7 +82,7 @@ public class ExpenseServiceTest {
     void registerExpenseDateNowTest(){
         Expense saved = new Expense(50, Category.ENTERTAINMENT,"For Cinema",LocalDateTime.now());
         when(expenseRepo.saveExpense(any(Expense.class))).thenReturn(true);
-        assertTrue(expenseService.registerExpense(50.0, Category.ENTERTAINMENT, "d", LocalDateTime.now()));
+        assertTrue(expenseService.registerExpense(50.0, Category.ENTERTAINMENT.toString(), "d", LocalDateTime.now()));
 
         verify(expenseRepo).saveExpense(any(Expense.class));
     }
@@ -90,7 +90,7 @@ public class ExpenseServiceTest {
     @Test
     void registerExpenseDateAfterTest(){
         assertThrows(InvalidExpenseException.class,
-                () -> expenseService.registerExpense(50.0, Category.ENTERTAINMENT, "d", LocalDateTime.MAX));
+                () -> expenseService.registerExpense(50.0, Category.ENTERTAINMENT.toString(), "d", LocalDateTime.MAX));
 
         verify(expenseRepo, never()).saveExpense(any());
     }
